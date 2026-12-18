@@ -1,0 +1,13 @@
+{
+  "name": "ingenium-ux-design",
+  "displayName": "Ingenium UX Design",
+  "description": "Expert UX design skill covering Figma audits, component spec writing, variable/token systems, and user flow & IA design, plus building Ingenium pages with the sidebar, top navbar and Lucide icons.",
+  "version": "1.2.3",
+  "author": {
+    "name": "Jason Shannon",
+    "email": "jwshannon@gmail.com"
+  },
+  "homepage": "https://github.com/JaiDoubleU/claude-ux-design-skill",
+  "repository": "https://github.com/JaiDoubleU/claude-ux-design-skill",
+  "license": "MIT"
+}

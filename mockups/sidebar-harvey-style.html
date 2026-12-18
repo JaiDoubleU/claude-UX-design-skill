@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ingenium Sidebar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Sidebar tokens from ingenium/tokens.css (light and dark). */
+  :root, .light-theme {
+    color-scheme: light;
+    --background: oklch(0.95 0 0);
+    --foreground: oklch(0.145 0 0);
+    --muted: oklch(0.94 0 0);
+    --muted-foreground: oklch(0.4 0 0);
+    --primary: oklch(0.544 0.149 138.62);
+    --primary-foreground: oklch(1 0 0);
+    --info: oklch(0.481 0.094 239.6);
+    --ai: oklch(0.513 0.227 314.3);
+    --sidebar: oklch(0.98 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0% 0 0 / 0.18);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+    --border: oklch(0% 0 0 / 0.2);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+    --destructive: oklch(0.577 0.245 27.325);
+    --sidebar-ring: oklch(0.708 0 0);
+    --logo-green-light: #A0EF6E;
+    --logo-green: #56BC2F;
+  }
+  .dark-theme {
+    color-scheme: dark;
+    --background: oklch(20.5% 0 0);
+    --foreground: oklch(0.985 0 0);
+    --muted: oklch(0.325 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --primary: oklch(0.544 0.149 138.62);
+    --primary-foreground: oklch(1 0 0);
+    --info: oklch(0.72 0.1 240.6);
+    --ai: oklch(0.643 0.244 313.7);
+    --sidebar: oklch(0.24 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --popover: oklch(0.26 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --border: oklch(100% 0 0 / 0.1);
+    --accent: oklch(0.325 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.704 0.191 22.216);
+    --sidebar-ring: oklch(0.556 0 0);
+    --logo-green-light: #A0EF6E;
+    --logo-green: #56BC2F;
+  }
+
+  html { font-size: 14px; height: 100%; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Roboto Flex", system-ui, sans-serif;
+    background: var(--background);
+    color: var(--foreground);
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 24px;
+    align-items: flex-start;
+    gap: 40px;
+    padding: 32px;
+  }
+  .page-title { flex-shrink: 0; margin: 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+  .page-title h1 { font-size: 20px; line-height: 28px; font-weight: 500; margin: 0; color: var(--foreground); }
+  .page-title p { font-size: 14px; line-height: 20px; margin: 4px 0 0; color: var(--muted-foreground); }
+  .theme-switch { margin: 0; width: 200px; flex-shrink: 0; }
+  .options { display: flex; gap: 48px; flex: 1 1 0; min-height: 0; overflow-x: auto; }
+  .option { display: flex; flex-direction: column; flex-shrink: 0; min-height: 0; }
+  .option-title { flex-shrink: 0; font-size: 14px; font-weight: 500; line-height: 20px; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--primary); color: var(--foreground); }
+  .cols { display: flex; flex-wrap: nowrap; flex: 1 1 0; min-height: 0; gap: 32px; align-items: stretch; overflow-x: auto; }
+  .col { display: grid; grid-template-rows: minmax(0, 1fr); height: 100%; min-height: 0; }
+  .col > div { min-height: 0; height: 100%; }
+  .col.light { color-scheme: light; }
+  .col.dark { color-scheme: dark; }
+
+  /* Sidebar container: 264px expanded, sidebar token background and border. */
+  .sb {
+    width: 264px;
+    height: 100%;
+    background: var(--sidebar);
+    border-right: 1px solid var(--sidebar-border);
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    padding: 12px 6px 8px;
+    color: var(--sidebar-foreground);
+    overflow: hidden;
+  }
+
+  .sb-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 8px 14px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .brand-full { height: 17px; width: auto; flex-shrink: 0; }
+  .brand-mark { display: none; width: 18px; height: 18px; flex-shrink: 0; }
+  .sb.collapsed .brand-full { display: none !important; }
+  .sb.collapsed .brand-mark { display: block; }
+  .icon-btn {
+    width: 28px;
+    height: 28px;
+    display: inline-grid;
+    place-items: center;
+    border: 0;
+    background: transparent;
+    border-radius: 8px;
+    color: var(--muted-foreground);
+    cursor: pointer;
+  }
+  .icon-btn:hover { background: var(--sidebar-accent); color: var(--sidebar-foreground); }
+  .icon-btn svg { width: 16px; height: 16px; }
+  .head-actions { display: flex; gap: 2px; }
+
+  /* Scrollbar colors come from the sidebar border token, so they follow the light and dark themes. */
+  .sb-scroll { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--sidebar-border) transparent; }
+
+  .group { padding: 0 2px; margin-bottom: 14px; }
+  .group-label {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    color: var(--muted-foreground);
+    padding: 6px 8px 4px;
+  }
+
+  .item {
+    width: 100%;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--sidebar-foreground);
+    font: inherit;
+    font-size: 14px;
+    line-height: 1;
+    font-weight: 400;
+    text-align: left;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .item:hover { background: var(--sidebar-accent); }
+  .item svg { width: 16px; height: 16px; flex-shrink: 0; }
+  .item .label { overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0; }
+  .item.active {
+    background: var(--sidebar-accent);
+    color: var(--sidebar-accent-foreground);
+    font-weight: 500;
+  }
+  .item.muted { color: var(--muted-foreground); }
+  .item.muted:hover { color: var(--sidebar-foreground); }
+  .item .meta { font-size: 12px; color: var(--muted-foreground); }
+
+  .dot {
+    width: 4px; height: 4px; border-radius: 50%;
+    background: var(--muted-foreground);
+    margin: 0 6px 0 4px;
+    flex-shrink: 0;
+  }
+
+  .tile {
+    width: 18px; height: 18px;
+    border-radius: 5px;
+    display: grid; place-items: center;
+    font-size: 11px; font-weight: 500;
+    color: var(--primary-foreground);
+    flex-shrink: 0;
+  }
+  .tile.a { background: var(--primary); }
+  .tile.p { background: var(--info); }
+  .tile.d { background: var(--ai); }
+
+  .sb-foot {
+    margin-top: auto;
+    padding: 10px 6px 0;
+  }
+  .user {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--sidebar-foreground);
+    font: inherit;
+    font-size: 14px;
+    line-height: 1;
+    font-weight: 400;
+    text-align: left;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .user:hover { background: var(--sidebar-accent); }
+  .avatar {
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    display: grid; place-items: center;
+    font-size: 9px; font-weight: 500;
+    flex-shrink: 0;
+  }
+  .user .label { flex: 1; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+
+  [hidden] { display: none !important; }
+
+  /* Menu and Recents toggle, below the logo. Segmented control on the sidebar tokens. */
+  .mode-toggle { display: flex; gap: 2px; margin: 0 2px 10px; padding: 2px 8px; border: 1px solid var(--sidebar-border); border-radius: 8px; }
+  .mode-btn { flex: 1; height: 24px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; color: var(--muted-foreground); font: inherit; font-size: 12px; line-height: 1; cursor: pointer; }
+  .mode-btn:hover { color: var(--sidebar-foreground); }
+  .mode-btn[aria-pressed="true"] { background: var(--muted); color: var(--foreground); border: 1px solid var(--sidebar-border); font-weight: 500; }
+  .sb.collapsed .mode-toggle { display: none; }
+
+  /* Collapse toggle: panel-left-close when expanded, panel-left-open when collapsed. */
+  .chev-open { display: none; }
+  .sb.collapsed .chev-open { display: inline; }
+  .sb.collapsed .chev-close { display: none; }
+
+  /* New Chat in the Menu and Recents sidebar: a bordered, centered button. */
+  .item.new-chat { justify-content: center; text-align: center; height: 32px; margin: 0; border: 1px solid var(--primary); border-radius: 8px; background: transparent; color: var(--foreground); font-weight: 500; }
+  .item.new-chat:hover { background: var(--sidebar-accent); color: var(--foreground); }
+  .item.new-chat .label { flex: 0 1 auto; }
+  .new-chat-row { padding: 4px 8px 14px; }
+  .sb.collapsed .new-chat-row { padding: 0; }
+
+  /* Ellipsis on Pinned and Recent Chats items: visible on hover, opens an actions menu. */
+  .row-item { position: relative; }
+  .row-item .item { padding-right: 32px; }
+  .item-more { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; opacity: 0; }
+  .row-item:hover .item-more,
+  .row-item:focus-within .item-more,
+  .row-item.menu-open .item-more { opacity: 1; }
+  .sb.collapsed .item-more { display: none; }
+  .action-menu { position: absolute; right: 6px; top: 100%; z-index: 10; min-width: 160px; padding: 4px; background: var(--popover); color: var(--popover-foreground); border: 1px solid var(--border); border-radius: 8px; }
+  .action-item { display: block; width: 100%; height: 32px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; color: inherit; font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+  .action-item:hover { background: var(--accent); color: var(--accent-foreground); }
+  .action-item.destructive { color: var(--destructive); }
+
+  /* Search field that opens under the logo from the search icon button. */
+  .search-row { position: relative; margin: 0 2px 10px; }
+  .search-row svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--muted-foreground); pointer-events: none; }
+  .search-input { width: 100%; height: 32px; padding: 0 10px 0 32px; border: 1px solid var(--sidebar-border); border-radius: 8px; background: transparent; color: var(--sidebar-foreground); font: inherit; font-size: 14px; }
+  .search-input::placeholder { color: var(--muted-foreground); }
+  .search-input:focus-visible { outline: 2px solid var(--sidebar-ring); outline-offset: 1px; }
+  .sb.collapsed .search-row { display: none; }
+  .sb.collapsed .search.rail-search { display: inline-grid; }
+
+  /* Collapsed icon rail: 48px, icons only, 32px item squares (sidebar.md, Anatomy — Collapsed). */
+  /* More panel: grid-row 0fr to 1fr animates the height; visibility keeps closed items out of the tab order. */
+  .more-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 220ms ease; }
+  .more-wrap.open { grid-template-rows: 1fr; }
+  .more-panel { min-height: 0; overflow: hidden; visibility: hidden; transition: visibility 220ms ease; }
+  .more-wrap.open .more-panel { visibility: visible; }
+  @media (prefers-reduced-motion: reduce) {
+    .more-wrap, .more-panel { transition: none; }
+  }
+
+  .sb.collapsed { width: 48px; padding: 12px 8px 8px; }
+  .sb.collapsed .sb-head { flex-direction: column; gap: 8px; padding: 4px 0 14px; }
+  .sb.collapsed .brand-text,
+  .sb.collapsed .notif,
+  .sb.collapsed .search,
+  .sb.collapsed .group-label,
+  .sb.collapsed .item .label { display: none; }
+  .sb.collapsed .head-actions { flex-direction: column-reverse; }
+  .sb.collapsed .item { width: 32px; height: 32px; padding: 0; justify-content: center; margin: 0 auto; }
+  .sb.collapsed .group { padding: 0; }
+  .sb.collapsed .user { width: 32px; padding: 0; justify-content: center; margin: 0 auto; }
+  .sb.collapsed .user .label { display: none; }
+  .sb.collapsed .sb-foot { padding: 10px 0 0; }
+
+</style>
+</head>
+<body>
+
+<header class="page-title">
+  <div>
+    <h1>Ingenium Sidebars</h1>
+    <p>Supports default and collapsed widths</p>
+  </div>
+  <div class="mode-toggle theme-switch" role="group" aria-label="Page theme">
+    <button class="mode-btn" data-theme="light" aria-pressed="true">Light</button>
+    <button class="mode-btn" data-theme="dark" aria-pressed="false">Dark</button>
+  </div>
+</header>
+
+<div class="options" id="options">
+  <div class="option">
+    <div class="cols" id="cols-1"></div>
+  </div>
+  <div class="option" hidden>
+    <h2 class="option-title">Option 2</h2>
+    <div class="cols" id="cols-2"></div>
+  </div>
+</div>
+
+<template id="sidebar-tpl">
+<aside class="sb" aria-label="Primary">
+  <div class="sb-head">
+    <div class="brand">
+      <svg class="brand-full" width="118" viewBox="0 0 129 17" fill="none" aria-label="Ingenium" style="display: block; flex-shrink: 0;"><text x="0" y="13.60" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="15.18" textLength="99.57" lengthAdjust="spacingAndGlyphs" fill="var(--foreground)">INGENIUM</text><rect x="110.50" y="0.91" width="18.21" height="4.25" fill="#A0EF6E"/><rect x="110.50" y="6.37" width="18.21" height="4.25" fill="#A0EF6E"/><rect x="110.50" y="11.84" width="18.21" height="4.25" fill="#56BC2F"/></svg>
+      <svg class="brand-mark" viewBox="0 0 120 97" aria-label="Ingenium" fill="none"><circle cx="60" cy="34" r="28" stroke="var(--foreground)" stroke-width="12"/><polygon fill="#A0EF6E" points="0,92 44,92 44,76 0,76"/><polygon fill="#A0EF6E" points="50,92 70,92 70,76 50,76"/><polygon fill="#56BC2F" points="76,92 120,92 120,76 76,76"/></svg>
+    </div>
+    <div class="head-actions">
+      <button class="icon-btn search" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      </button>
+      <button class="icon-btn collapse-btn" aria-label="Collapse sidebar" aria-expanded="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path class="chev-close" d="m16 15-3-3 3-3"/><path class="chev-open" d="m14 9 3 3-3 3"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mode-toggle" role="group" aria-label="Sidebar view" hidden>
+    <button class="mode-btn" data-mode="menu" aria-pressed="true">Menu</button>
+    <button class="mode-btn" data-mode="recents" aria-pressed="false">Recents</button>
+  </div>
+
+  <nav class="sb-scroll" aria-label="Primary navigation">
+    <div class="group recents-view" hidden>
+      <button class="item muted"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg><span class="label">Permian Type Curve Review</span></button>
+      <button class="item muted"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 11.207a.5.5 0 0 1 .146-.354l4-4a.5.5 0 0 1 .708 0l3.292 3.292a.5.5 0 0 0 .708 0l4.292-4.292a.5.5 0 0 1 .854.354V16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1z"/></svg><span class="label">Horizon</span></button>
+      <button class="item muted"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="label">Acme Acquisition</span></button>
+      <button class="item muted"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg><span class="label">Delaware Type Curve Flow</span></button>
+      <button class="item muted"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg><span class="label">Q3 Acreage Screen for Delaware</span></button>
+      <button class="item muted"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg><span class="label">Strike</span></button>
+      <button class="item muted"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="label">Project Compass</span></button>
+      <button class="item muted"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg><span class="label">Permian Ranking Flow</span></button>
+      <button class="item muted"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg><span class="label">Bakken Offset Well Analysis</span></button>
+    </div>
+    <div class="group menu-view">
+      <button class="item muted">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M12 7v6"/><path d="M9 10h6"/></svg>
+        <span class="label">New Chat</span>
+      </button>
+      <button class="item active" aria-current="page">
+        <svg viewBox="0 0 120 97" fill="none" aria-hidden="true" focusable="false"><circle cx="60" cy="34" r="28" stroke="currentColor" stroke-width="12"/><polygon fill="#A0EF6E" points="0,92 44,92 44,76 0,76"/><polygon fill="#A0EF6E" points="50,92 70,92 70,76 50,76"/><polygon fill="#56BC2F" points="76,92 120,92 120,76 76,76"/></svg>
+        <span class="label">Albert</span>
+      </button>
+      <button class="item muted">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        <span class="label">Discover</span>
+      </button>
+      <button class="item muted">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg>
+        <span class="label">Flows</span>
+      </button>
+      <button class="item muted">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-2h14v2"/></svg>
+        <span class="label">Spaces</span>
+      </button>
+      <div class="more-wrap">
+      <div class="more-panel">
+        <button class="item muted">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6z"/></svg>
+          <span class="label">Discover</span>
+        </button>
+        <button class="item muted">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span class="label">Applications</span>
+        </button>
+        <button class="item muted">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>
+          <span class="label">Skills</span>
+        </button>
+        <button class="item muted">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>
+          <span class="label">Concepts</span>
+        </button>
+        <button class="item muted">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V4.5A2.5 2.5 0 0 1 6.5 2H20v15H6.5A2.5 2.5 0 0 0 4 19.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+          <span class="label">Library</span>
+        </button>
+        <button class="item muted">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h5M15 12h5"/><circle cx="12" cy="12" r="3"/></svg>
+          <span class="label">Connections</span>
+        </button>
+      </div>
+      </div>
+      <button class="item muted more-btn" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+        <span class="label">More</span>
+      </button>
+    </div>
+
+    <div class="group">
+      <div class="group-label">Pinned</div>
+      <button class="item muted">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 11.207a.5.5 0 0 1 .146-.354l4-4a.5.5 0 0 1 .708 0l3.292 3.292a.5.5 0 0 0 .708 0l4.292-4.292a.5.5 0 0 1 .854.354V16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1z"/></svg>
+        <span class="label">Horizon</span>
+      </button>
+      <button class="item muted">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+        <span class="label">Strike</span>
+      </button>
+      <button class="item muted">
+        <svg viewBox="0 0 120 97" fill="none" aria-hidden="true" focusable="false"><circle cx="60" cy="34" r="28" stroke="currentColor" stroke-width="12"/><polygon fill="#A0EF6E" points="0,92 44,92 44,76 0,76"/><polygon fill="#A0EF6E" points="50,92 70,92 70,76 50,76"/><polygon fill="#56BC2F" points="76,92 120,92 120,76 76,76"/></svg>
+        <span class="label">Ingenium</span>
+      </button>
+    </div>
+
+    <div class="group">
+      <div class="group-label">Recents</div>
+      <button class="item muted"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg><span class="label">Permian Type Curve Review</span></button>
+      <button class="item muted"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg><span class="label">Q3 Acreage Screen for Delaware</span></button>
+      <button class="item muted"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg><span class="label">Bakken Offset Well Analysis</span></button>
+      <button class="item muted">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        <span class="label">View All</span>
+      </button>
+    </div>
+
+  </nav>
+
+</aside>
+</template>
+
+
+<script>
+  // Render the same sidebar markup once per theme. Dark uses the .dark-theme token block.
+  const tpl = document.getElementById('sidebar-tpl');
+  // Close every open actions menu, on an outside click or when a menu item is picked.
+  const closeMenus = () => {
+    document.querySelectorAll('.action-menu').forEach(menu => { menu.hidden = true; });
+    document.querySelectorAll('.row-item.menu-open').forEach(row => {
+      row.classList.remove('menu-open');
+      row.querySelector('.item-more').setAttribute('aria-expanded', 'false');
+    });
+  };
+  document.addEventListener('click', closeMenus);
+  // Page theme switcher: .dark-theme on the root restyles the page. The light and dark sidebar columns keep their own theme classes.
+  document.querySelectorAll('.theme-switch .mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark-theme', btn.dataset.theme === 'dark');
+      document.querySelectorAll('.theme-switch .mode-btn').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    });
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenus(); });
+  [['Light theme', '', false, 'cols-1'], ['Dark theme', 'dark-theme', false, 'cols-1'], ['Light theme, Menu and Recents', 'light-theme', true, 'cols-2'], ['Dark theme, Menu and Recents', 'dark-theme', true, 'cols-2']].forEach(([label, cls, withToggle, host]) => {
+    const col = document.createElement('div');
+    col.className = 'col';
+    // The dark Option 1 sidebar is hidden; the page opens in the light theme.
+    col.hidden = label === 'Dark theme';
+    const wrap = document.createElement('div');
+    if (cls) wrap.className = cls;
+    wrap.appendChild(tpl.content.cloneNode(true));
+    col.appendChild(wrap);
+    document.getElementById(host).appendChild(col);
+    // More toggles the hidden items in the first section. The panel animates open and closed.
+    const more = col.querySelector('.more-btn');
+    const moreWrap = col.querySelector('.more-wrap');
+    more.addEventListener('click', () => {
+      const open = !moreWrap.classList.contains('open');
+      moreWrap.classList.toggle('open', open);
+      more.setAttribute('aria-expanded', String(open));
+      more.querySelector('.label').textContent = open ? 'Less' : 'More';
+    });
+    // Every item shows its label as a tooltip on hover, expanded or collapsed.
+    col.querySelectorAll('.item').forEach(item => {
+      const text = item.querySelector('.label');
+      if (text) item.title = text.textContent;
+    });
+    // Collapse to the 48px rail.
+    const aside = col.querySelector('.sb');
+    const toggle = col.querySelector('.collapse-btn');
+    toggle.addEventListener('click', () => {
+      const collapsed = aside.classList.toggle('collapsed');
+      toggle.setAttribute('aria-expanded', String(!collapsed));
+      toggle.setAttribute('aria-label', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
+      col.querySelectorAll('.item').forEach(item => {
+        const text = item.querySelector('.label');
+        if (text) item.setAttribute('aria-label', text.textContent);
+      });
+    });
+    // Search: the icon button opens a field under the logo, above New Chat.
+    const searchRow = document.createElement('div');
+    searchRow.className = 'search-row';
+    searchRow.hidden = true;
+    searchRow.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" class="search-input" placeholder="Search" aria-label="Search">';
+    col.querySelector('.sb-head').after(searchRow);
+    const searchBtn = col.querySelector('.icon-btn.search');
+    searchBtn.setAttribute('aria-expanded', 'false');
+    searchBtn.addEventListener('click', () => {
+      // From the collapsed rail, expand the sidebar so the search field has room.
+      if (aside.classList.contains('collapsed')) toggle.click();
+      const open = searchRow.hidden;
+      searchRow.hidden = !open;
+      searchBtn.setAttribute('aria-expanded', String(open));
+      if (open) searchRow.querySelector('input').focus();
+    });
+    // New Chat is a bordered, centered button in every column, wrapped in the logo header's padding.
+    const newChat = col.querySelector('.menu-view .item');
+    newChat.classList.add('new-chat');
+    const newChatRow = document.createElement('div');
+    newChatRow.className = 'new-chat-row';
+    newChat.before(newChatRow);
+    newChatRow.appendChild(newChat);
+    if (withToggle) {
+      // Menu and Recents: the Recent Apps, Recent Chats and Spaces sections are replaced by the modes.
+      col.querySelectorAll('.sb-scroll > .group:not(.menu-view):not(.recents-view)').forEach(group => group.remove());
+      // The search icon stays visible on the collapsed rail, above New Chat.
+      col.querySelector('.icon-btn.search').classList.add('rail-search');
+      const modeToggle = col.querySelector('.mode-toggle');
+      const menuView = col.querySelector('.menu-view');
+      const recentsView = col.querySelector('.recents-view');
+      // In this column the New Chat row moves above the toggle, under the logo header.
+      modeToggle.before(col.querySelector('.new-chat-row'));
+      const setMode = mode => {
+        menuView.hidden = mode !== 'menu';
+        recentsView.hidden = mode !== 'recents';
+        modeToggle.querySelectorAll('.mode-btn').forEach(btn => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.mode === mode));
+        });
+      };
+      modeToggle.addEventListener('click', e => {
+        const btn = e.target.closest('.mode-btn');
+        if (btn) setMode(btn.dataset.mode);
+      });
+      // The menu always shows the full list, so this column has no More/Less toggle.
+      more.remove();
+      moreWrap.classList.add('open');
+      modeToggle.hidden = false;
+      setMode('menu');
+    }
+    // Pinned and Recent Chats items get an ellipsis that opens an actions menu.
+    col.querySelectorAll('.sb-scroll > .group').forEach(group => {
+      const heading = group.querySelector('.group-label');
+      if (!heading || !['Pinned', 'Recents'].includes(heading.textContent)) return;
+      const pinned = heading.textContent === 'Pinned';
+      group.querySelectorAll('.item').forEach(item => {
+        const text = item.querySelector('.label').textContent;
+        if (text.startsWith('View All')) return;
+        const row = document.createElement('div');
+        row.className = 'row-item';
+        item.before(row);
+        row.appendChild(item);
+        const more = document.createElement('button');
+        more.className = 'icon-btn item-more';
+        more.setAttribute('aria-label', 'More actions for ' + text);
+        more.setAttribute('aria-haspopup', 'menu');
+        more.setAttribute('aria-expanded', 'false');
+        more.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>';
+        const menu = document.createElement('div');
+        menu.className = 'action-menu';
+        menu.setAttribute('role', 'menu');
+        menu.hidden = true;
+        const actions = [pinned ? 'Unpin' : 'Pin', 'Rename', 'Share', 'Delete'];
+        menu.innerHTML = actions.map(action => '<button class="action-item' + (action === 'Delete' ? ' destructive' : '') + '" role="menuitem">' + action + '</button>').join('');
+        row.append(more, menu);
+        more.addEventListener('click', e => {
+          e.stopPropagation();
+          const open = menu.hidden;
+          closeMenus();
+          menu.hidden = !open;
+          more.setAttribute('aria-expanded', String(open));
+          row.classList.toggle('menu-open', open);
+        });
+      });
+    });
+  });
+</script>
+
+</body>
+</html>

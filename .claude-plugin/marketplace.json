@@ -1,0 +1,17 @@
+{
+  "name": "ingenium-ux-design",
+  "owner": {
+    "name": "Ingenium UX",
+    "email": "jwshannon@gmail.com",
+    "url": "https://github.com/JaiDoubleU"
+  },
+  "description": "Ingenium UX design skill for claude prototyping, ux audits, component specs, design tokens, and user flows.",
+  "plugins": [
+    {
+      "name": "ingenium-ux-design",
+      "source": "./",
+      "description": "Expert UX design skill covering prototype creation using Ingenium tokens and components, ux audits, component spec writing, variable/token systems, and user flow & IA design.",
+      "version": "1.2.3"
+    }
+  ]
+}
