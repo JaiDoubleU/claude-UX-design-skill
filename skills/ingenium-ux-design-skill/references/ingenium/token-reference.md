@@ -94,7 +94,7 @@ Use sidebar tokens exclusively within sidebar-scoped components — do not mix w
 | Token | Used for | Do NOT use for |
 |-------|----------|----------------|
 | `--border` | Dividers, card outlines, table row separators, outline-button border in light mode | Focus indicators; form control borders (use `--input`) |
-| `--input` | Border of form controls — `border-input` on Input, Textarea, Select, Combobox, **Checkbox, Radio Group** and Toggle. In dark mode also a translucent tint on controls and outline buttons: `dark:bg-input/30` (`dark:hover:bg-input/50` on hover). Outline buttons use it for their border in dark mode only (`dark:border-input`) | Solid fills (light-mode `--input` is an opaque grey); dividers, card outlines and other structural strokes (use `--border`) |
+| `--input` | Border of form controls — `border-input` on Input, Textarea, Select, Combobox, **Checkbox, Radio Group** and Toggle. In dark mode also a translucent tint on controls and outline buttons: `dark:bg-input/30` (`dark:hover:bg-input/50` on hover). Outline buttons use it for their border in dark mode only (`dark:border-input`) | Solid fills (light-mode `--input` is an opaque mid grey); dividers, card outlines and other structural strokes (use `--border`) |
 | `--ring` | Focus-visible ring on all interactive elements (outside sidebar) | Decorative borders |
 
 **Checkboxes and radio buttons (all of them):** every `Checkbox` and `RadioGroupItem`, in any page or component, takes its border from `--input` (`border-input`) while unchecked, on hover, when disabled and when focused (focus adds `--ring`, not a different border). Checked and indeterminate controls fill with `--primary`, so the border is `--primary` too. An invalid control (`aria-invalid`) uses `--destructive`. Never use `--border`, `--foreground`, `--muted-foreground`, a Tailwind palette color or a hex value for the border of an unchecked checkbox or radio button.
@@ -159,15 +159,15 @@ Ingenium targets WCAG 2.2 AA (4.5:1 for normal text, 3:1 for large text and UI c
 | `--muted-foreground` on `--muted` | Mid-gray on light gray — large text only |
 | `--success`, `--info`, `--warning` as backgrounds | No companion foreground — verify foreground choice in both modes |
 | `--link` on `--background` | Verify hue/lightness passes 4.5:1 |
-| `--input` border on `--background` | `oklch(88% 0 0)` is about 1.2:1, below the 3:1 non-text minimum (WCAG 1.4.11). Matches ing-one.ui; known gap. `oklch(0.62 0 0)` or darker would pass (3.1:1) |
+| `--input` border on `--background` | `oklch(0.60 0 0)` is about 3.4:1 (3.3:1 on `--muted`), meeting the 3:1 non-text minimum (WCAG 1.4.11). The old value, `oklch(88% 0 0)`, was about 1.2:1 and failed; this deliberately differs from ing-one.ui |
 
 ### Dark mode (`.dark-theme`) risks
 | Pair | Risk |
 |------|------|
 | `--destructive-foreground` on `--destructive` (.dark-theme) | Near-black on lighter red (`oklch(0.704 0.191 22.216)`) — 6.84:1, passes AA; white would fail at 2.89:1 |
 | `--muted-foreground` on `--muted` (.dark-theme) | Mid-gray on dark gray — 4.80:1 at `oklch(0.708 0 0)`; below about `oklch(0.691 0 0)` it fails AA (at `oklch(0.6 0 0)` it is 3.15:1, and also fails on `--accent`, `--secondary`, `--popover` and `--card`) |
-| `--input` border (.dark-theme) | White at 15% alpha over the dark surfaces is about 1.6:1, below the 3:1 non-text minimum (WCAG 1.4.11); it would need roughly 36–40% alpha to pass. Known gap — not changed, because the same alpha drives the `bg-input/30` tint |
-| `--border` and `--input` (.dark-theme) | Use alpha-based values (`oklch(100% 0 0 / 0.1)` for `--border`, `oklch(100% 0 0 / 0.15)` for `--input`); opacity stacking can reduce effective contrast |
+| `--input` border (.dark-theme) | White at 40% alpha is about 3.7:1 over `--background` and `--card`, meeting the 3:1 non-text minimum (WCAG 1.4.11). The old 15% alpha was about 1.6:1 and failed. The same alpha drives the `bg-input/30` tint, which is now stronger (about 12% white) |
+| `--border` and `--input` (.dark-theme) | Use alpha-based values (`oklch(100% 0 0 / 0.1)` for `--border`, `oklch(100% 0 0 / 0.4)` for `--input`); opacity stacking can reduce effective contrast |
 
 **Rule:** After any theme customization (changing OKLCH values), re-run contrast checks on all narrow-margin pairs above.
 
