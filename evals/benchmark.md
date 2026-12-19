@@ -62,17 +62,17 @@ Results:
   - Eval 4: Pass (5/5) — checked --info/--warning/--muted first, --pending, :root + .dark-theme, OKLCH, missing dark entry = High
   - Eval 5: Pass (12/12) — sidebar; logo mark, collapsible rail, tooltips, non-clickable Spaces, top-[42px]
   - Eval 6: Pass (7/7) — Search, Settings, Share2, Trash2 from lucide-react, aria-labels, no sizing or data-icon
-  - Eval 7: Partial (6/8) — "Ask Albert" uses the inlined Ingenium logo mark instead of a Lucide import, so it has no Lucide import and the output inlines an SVG
-    Re-run after the eval wording was changed to allow the logo mark for "Ask Albert" (see below): Pass (8/8)
+  - Eval 7: Partial (6/8) — "Ask Edison" uses the inlined Ingenium logo mark instead of a Lucide import, so it has no Lucide import and the output inlines an SVG
+    Re-run after the eval wording was changed to allow the logo mark for "Ask Edison" (see below): Pass (8/8)
   - Eval 8: Pass (9/9) — navbar; inlined wordmark with text-foreground, sticky top-0 z-40, Sun toggle with aria-label, JS avatar
 Overall: 7/8 passed, 1 partial (8/8 after the eval 7 wording change and re-run)
 ```
 Notes:
 - Agents were blind to assertions and to evals/. Evals 2, 3, 5 and 8 opened rules/page-layout.md; eval 3 also opened page-header.md, navbar.md and sidebar.md.
 - Changes under test: new references/ingenium/rules/page-layout.md, the updated page-building row in the SKILL.md routing table, and the "Full page" section of page-header.md reduced to a pointer.
-- Eval 7: sidebar.md says the Albert item uses the Ingenium "E" logo mark, and the agent applied that to the "Ask Albert" toolbar button. The assertions expect a Lucide icon such as Sparkles. Earlier runs scored 8/8. Either the eval wording or the skill needs to say which applies to "Ask Albert" outside the sidebar.
-- Eval 3's agent marked Flows (not Albert) active and did not build the loading and error states from page-layout.md; no assertion covers either.
-- Eval 7 assertions 1, 3, 4, 6 and 8 and the expected output now allow the inlined Ingenium logo mark (IngeniumLogoMark, from sidebar.md) for "Ask Albert". The re-run scored 8/8 with a different outcome: that agent never opened sidebar.md and used Sparkles as a placeholder, so it passed on the Lucide route. Whether the agent finds the logo-mark rule depends on whether it opens sidebar.md, so the same eval can now take either path and pass.
+- Eval 7: sidebar.md says the Edison item uses the Ingenium "E" logo mark, and the agent applied that to the "Ask Edison" toolbar button. The assertions expect a Lucide icon such as Sparkles. Earlier runs scored 8/8. Either the eval wording or the skill needs to say which applies to "Ask Edison" outside the sidebar.
+- Eval 3's agent marked Flows (not Edison) active and did not build the loading and error states from page-layout.md; no assertion covers either.
+- Eval 7 assertions 1, 3, 4, 6 and 8 and the expected output now allow the inlined Ingenium logo mark (IngeniumLogoMark, from sidebar.md) for "Ask Edison". The re-run scored 8/8 with a different outcome: that agent never opened sidebar.md and used Sparkles as a placeholder, so it passed on the Lucide route. Whether the agent finds the logo-mark rule depends on whether it opens sidebar.md, so the same eval can now take either path and pass.
 - Not rendered or type-checked.
 
 ### 2026-10-21 — regression run on the 1.2.1 release branch: evals 1, 4 and 7
@@ -202,7 +202,7 @@ Skill path: skills/ingenium-ux-design-skill (branch sidebar-tooltips-and-coming-
 Eval IDs run: [5]
 Results:
   - Eval 5, run 1 (tooltip + Spaces rules, 10 assertions): Pass (10/10) — collapsed items had tooltips ("Spaces (Coming Soon)" for Spaces), Spaces non-clickable and aria-disabled; logo was a placeholder (no assertion yet)
-  - Eval 5, run 2 (adds the logo-mark assertion, 11 assertions): Pass (11/11) — Albert uses the supplied E mark exactly (viewBox 0 0 120 97, currentColor letterform, #A0EF6E and #56BC2F bars)
+  - Eval 5, run 2 (adds the logo-mark assertion, 11 assertions): Pass (11/11) — Edison uses the supplied E mark exactly (viewBox 0 0 120 97, currentColor letterform, #A0EF6E and #56BC2F bars)
 Overall: 1/1 passed (2 runs)
 ```
 Notes:
@@ -273,7 +273,7 @@ Overall: 2/2 pass (eval 5 after one re-run)
 Notes:
 - Agents were blind to assertions and to evals/.
 - Eval 3 gained a sidebar assertion on this date. The agent read sidebar.md through the new SKILL.md and page-header.md cross-references.
-- Eval 5 fix: sidebar.md now says the PanelLeft toggle must stay visible in both states and lives in a SidebarHeader slot when collapsed. The re-run put it in the Albert row when expanded and in a header slot when collapsed.
+- Eval 5 fix: sidebar.md now says the PanelLeft toggle must stay visible in both states and lives in a SidebarHeader slot when collapsed. The re-run put it in the Edison row when expanded and in a header slot when collapsed.
 - Both agents used a placeholder SVG for the Ingenium "E" mark (no brand asset in the repo). Neither run was rendered or type-checked.
 - Eval 3's tab panels were empty-state placeholders rather than tables; no assertion covers that.
 - The re-run made Spaces non-navigating (aria-disabled) and omitted tooltips. Both are still open questions in sidebar.md.

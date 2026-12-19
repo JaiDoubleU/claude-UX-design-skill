@@ -35,7 +35,7 @@ full height, vertical, and carry the same items in the same order.
 
 ```
 ┌──────────────────────────────┐
-│ [E] Albert                 [▯] │  active item, collapse control at right
+│ [E] Edison                 [▯] │  active item, collapse control at right
 │ [⚯] Flows                    │
 │ [ϟ] Agents                   │
 │ [▦] Applications             │
@@ -67,7 +67,7 @@ full height, vertical, and carry the same items in the same order.
 
 | # | Label | Icon | Notes |
 |---|---|---|---|
-| 1 | Albert | Ingenium logo mark (see Logo mark below) | Active in the design; 16px collapse control (`PanelLeft`) at the right edge |
+| 1 | Edison | Ingenium logo mark (see Logo mark below) | Active in the design; 16px collapse control (`PanelLeft`) at the right edge |
 | 2 | Flows | `workflow` | |
 | 3 | Agents | `zap` | |
 | 4 | Applications | `layout-grid` | |
@@ -80,7 +80,7 @@ full height, vertical, and carry the same items in the same order.
 
 ### Logo mark
 
-The Albert item uses the Ingenium logo mark, not a Lucide icon. The artwork is a neutral
+The Edison item uses the Ingenium logo mark, not a Lucide icon. The artwork is a neutral
 placeholder (a ring above three bars); swap in the real mark file, keeping the same name and rules. Use the supplied asset
 [`assets/ingenium-logo-mark.svg`](assets/ingenium-logo-mark.svg) and never redraw or approximate it.
 
@@ -91,7 +91,7 @@ placeholder (a ring above three bars); swap in the real mark file, keeping the s
   `<IngeniumLogoMark className="h-4.5 w-4.5 flex-shrink-0 text-foreground" />`.
 - The three green bars are fixed brand colors, `#A0EF6E` and `#56BC2F`. They are the one place a
   hex value is allowed in the sidebar, because they are the logo, not a theme token.
-- It is decorative next to the "Albert" label: `aria-hidden="true"` and `focusable="false"`. In the
+- It is decorative next to the "Edison" label: `aria-hidden="true"` and `focusable="false"`. In the
   collapsed rail the item's `aria-label` and tooltip name it.
 
 ```tsx
@@ -137,7 +137,7 @@ installed version before importing (see `lucide-icons.md`).
 | Container | Background is the `--sidebar` variable (`bg-sidebar`), the same as expanded; same 1px right border (`border-sidebar-border`); 8px side padding |
 | Header | `bg-sidebar` area (inherits the container background), 8px padding, one 32px square slot holding the `PanelLeft` toggle that expands the sidebar |
 | Items | Same nine items, icon only, each a 32 × 32 button centered in the rail |
-| Active item | The current page's item; `sidebar-accent` fills its 32px square. In the standard example that is Albert, whose icon is the Ingenium logo mark (`rounded-lg`, 10px, with 10px padding). Albert keeps the logo mark on whichever page is current. |
+| Active item | The current page's item; `sidebar-accent` fills its 32px square. In the standard example that is Edison, whose icon is the Ingenium logo mark (`rounded-lg`, 10px, with 10px padding). Edison keeps the logo mark on whichever page is current. |
 | Footer | Only the `CircleQuestionMark` icon, as a 32px square button |
 
 The design export gives the collapsed button rows a 248px width. They are clipped to the rail, so
@@ -174,8 +174,8 @@ build them 32px wide.
 
 ## Behavior
 
-- The active item is the one for the current page, not always Albert. The standard example shows Albert active
-  because it shows the Albert page.
+- The active item is the one for the current page, not always Edison. The standard example shows Edison active
+  because it shows the Edison page.
 - One active item at a time. Mark it with the filled `sidebar-accent` background plus Medium
   weight. No left bar, no color change.
 - The sidebar must be collapsible. Collapsing shrinks it to the 48px icon-only rail (`collapsed=true`):
@@ -184,7 +184,7 @@ build them 32px wide.
 - The `PanelLeft` toggle must stay visible and reachable in both states. Never hide it when the
   sidebar collapses, or the user has no way to expand it again. In the collapsed rail it lives in
   a `SidebarHeader` slot above the items (see Anatomy — Collapsed).
-- Collapse and expand use the `PanelLeft` icon: in the Albert row when expanded, in the header slot
+- Collapse and expand use the `PanelLeft` icon: in the Edison row when expanded, in the header slot
   when collapsed.
 - The footer stays pinned to the bottom; the middle group scrolls or clips.
 - **The sidebar sits below the top navbar**, starting 42px from the top of the page (the navbar's

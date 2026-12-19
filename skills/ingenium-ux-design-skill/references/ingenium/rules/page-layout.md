@@ -146,7 +146,7 @@ under `@/components/ui/*`.
 | **Dashboard** | Overview, usage | Optional filter bar; a row of stat cards; then charts and tables in a grid (see the `dataviz` skill for charts) |
 | **Form / settings** | Create flow, connection setup | A single column, max 640–768px wide, left-aligned in the body; field groups in `Card`s or sections; a save/cancel bar (see `shadcn/rules/forms.md`) |
 | **Empty page** | First visit, no results | The `Empty` component centered in the body, with one primary call to action |
-| **Full-bleed workspace** | Albert chat, map, document viewer | Keeps the navbar and sidebar but fills the body edge to edge with no gutter. Confirm the header treatment with design |
+| **Full-bleed workspace** | Edison chat, map, document viewer | Keeps the navbar and sidebar but fills the body edge to edge with no gutter. Confirm the header treatment with design |
 
 ### Width
 
@@ -289,6 +289,6 @@ before treating them as final.
 
 - Tablet and mobile behavior (the design is desktop only).
 - Max widths for forms and reading content, and the 24px section gap.
-- The header treatment for full-bleed workspaces such as Albert chat.
+- The header treatment for full-bleed workspaces such as Edison chat.
 - Whether breadcrumbs are ever allowed on deep detail pages.
 - Where the toast stack sits on screen.
