@@ -83,6 +83,22 @@ Results:
 Overall: 13/13
 ```
 
+### 2026-12-19 — alert-dialog.md on the Base UI scaffold: evals 9 and 10, run 1 each
+```
+Date: 2026-12-19
+Model: subagents inheriting the session model (claude-sonnet-5-5)
+Eval IDs run: [9, 10]
+Change under test: scaffold regenerated from radix-nova to base-nova (shadcn CLI 4.24.1, radix-ui removed); alert-dialog.md, list-layout.md and SKILL.md converted to Base UI (render prop, AlertDialogAction does not close, controlled open).
+Method: blind subagent per eval on a fresh evals/scaffold; built page driven in headless Chromium (playwright). Eval 10 run twice with Math.random stubbed to force failure and success.
+Results:
+  - Eval 9: pass on every assertion measured. Body "This will delete 2 items and cannot be undone. Are you sure you want to delete?", title 24px, solid destructive (oklch(0.577 0.245 27.325), white text) at x=660 and outline negative at x=517, exactly two buttons, focus on "No, Take Me Back", backdrop click does not dismiss, confirming removed rows 6 to 4 and closed the dialog. Pending-state assertion n/a as before.
+  - Eval 10: pass. Pending: dialog open, both buttons disabled, aria-busy="true", spinner, Esc and backdrop ignored. Failure: dialog stays open with a role="alert" Alert, buttons re-enabled, 2 rows still selected, 6 rows unchanged. Success: dialog closed, rows 6 to 4, toast shown.
+  - Both agents built the full page shell again (navbar, sidebar, page header), reading 8 to 12 skill files.
+  - Not measured: the Base UI toast was only checked as text appearing, not by role or placement.
+Scaffold notes: the CLI emitted `import { cn } from "cn"` in every generated ui file and an unused React import in scroll-area.tsx; both were fixed by hand in the scaffold so it builds. A fresh `shadcn add` on Base may need the same fix.
+Overall: evals 9 and 10 pass on Base
+```
+
 ### 2026-10-23 — list-layout.md: Spaces list page eval (id 8), runs 1-8
 ```
 Date: 2026-10-23

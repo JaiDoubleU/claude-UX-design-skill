@@ -1,6 +1,6 @@
 # Eval scaffold
 
-A ready-to-build Vite + React 19 + TypeScript + Tailwind v4 + shadcn/ui (radix-nova) project used as
+A ready-to-build Vite + React 19 + TypeScript + Tailwind v4 + shadcn/ui (base-nova, Base UI) project used as
 the starting point for blind eval runs, so each run spends its time on the page and not on setup.
 
 Create a run from it with `evals/scripts/new-run.sh <destination-dir>`. Do not build inside this
@@ -13,9 +13,9 @@ folder.
   `dark` variant to `.dark-theme`. `src/tokens.css` is a committed copy so the scaffold builds on its own (for example on
   Vercel). The script overwrites it from the skill on every run, so the skill stays the source of truth.
 - Roboto Flex is installed and set as the sans font.
-- shadcn components already added (radix-nova): alert, alert-dialog, avatar, badge, button, card,
+- shadcn components already added (base-nova): alert, alert-dialog, avatar, badge, button, card,
   checkbox, dialog, dropdown-menu, empty, field, input, label, scroll-area, select, separator, sheet,
-  sidebar, skeleton, sonner, table, textarea, toggle, toggle-group, tooltip.
+  sidebar, skeleton, sonner, spinner, table, textarea, toast, toggle, toggle-group, tooltip.
 - `@/lib/utils` (`cn`) and `use-mobile`.
 - `src/App.tsx` is a placeholder for the agent to replace.
 
