@@ -2,6 +2,7 @@
 // so the demo never drifts from the skill. Run: node demo/build.mjs
 import { cpSync, mkdirSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { buildCoverage } from "./coverage.mjs";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -16,4 +17,5 @@ cpSync(join(root, "mockups", "page-layout-sidebar.html"), join(out, "page-layout
 cpSync(join(root, "mockups", "sidebar-harvey-style.html"), join(out, "sidebar.html"));
 cpSync(join(ref, "token-preview.html"), join(out, "token-preview.html"));
 cpSync(join(ref, "ingenium", "tokens.css"), join(out, "ingenium", "tokens.css"));
+console.log("coverage:", JSON.stringify(buildCoverage(root, out)));
 console.log("demo built in", out);

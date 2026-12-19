@@ -1,0 +1,35 @@
+{
+  "_comment": "Which skill docs each eval exercises. Paths are relative to skills/ingenium-ux-design-skill. Judged from SKILL.md routing plus each eval's prompt and assertions. Update this when you add or change an eval or doc; the demo build fails if a path here does not exist.",
+  "suites": {
+    "ingenium": {
+      "label": "Skill evals (evals/evals.json)",
+      "file": "evals/evals.json",
+      "always": ["SKILL.md"],
+      "map": {
+        "1": ["references/figma-audit.md", "references/frameworks.md", "references/ingenium/token-reference.md"],
+        "2": ["references/ingenium/page-header.md", "references/ingenium/rules/page-layout.md"],
+        "3": ["references/ingenium/rules/page-layout.md", "references/ingenium/page-header.md", "references/ingenium/sidebar.md", "references/ingenium/navbar.md", "references/ingenium/token-system.md"],
+        "4": ["references/ingenium/sidebar.md", "references/ingenium/lucide-icons.md", "references/ingenium/token-system.md"],
+        "5": ["references/ingenium/lucide-icons.md"],
+        "6": ["references/ingenium/lucide-icons.md", "references/ingenium/sidebar.md", "references/ingenium/token-system.md"],
+        "7": ["references/ingenium/navbar.md", "references/ingenium/lucide-icons.md", "references/ingenium/token-system.md"],
+        "8": ["references/ingenium/list-layout.md", "references/ingenium/page-header.md", "references/ingenium/sidebar.md", "references/ingenium/navbar.md", "references/ingenium/rules/page-layout.md", "references/ingenium/token-system.md", "references/ingenium/lucide-icons.md"]
+      }
+    },
+    "shadcn": {
+      "label": "shadcn evals (references/ingenium/shadcn/evals/evals.json)",
+      "file": "skills/ingenium-ux-design-skill/references/ingenium/shadcn/evals/evals.json",
+      "always": ["references/ingenium/shadcn/SKILL.md"],
+      "map": {
+        "1": ["references/ingenium/shadcn/rules/forms.md", "references/ingenium/shadcn/rules/styling.md"],
+        "2": ["references/ingenium/shadcn/rules/icons.md", "references/ingenium/shadcn/rules/composition.md", "references/ingenium/shadcn/rules/base-vs-radix.md"],
+        "3": ["references/ingenium/shadcn/rules/composition.md", "references/ingenium/shadcn/rules/styling.md"],
+        "4": ["references/ingenium/shadcn/rules/chat.md", "references/ingenium/shadcn/rules/composition.md"],
+        "5": ["references/ingenium/shadcn/rules/chat.md"],
+        "6": ["references/ingenium/shadcn/design-system.md", "references/ingenium/shadcn/rules/styling.md", "references/ingenium/shadcn/cli.md"],
+        "7": ["references/ingenium/shadcn/design-system.md"],
+        "8": ["references/ingenium/shadcn/design-system.md", "references/ingenium/shadcn/design-system-page.md"]
+      }
+    }
+  }
+}
