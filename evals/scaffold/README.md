@@ -10,8 +10,8 @@ folder.
 
 - Vite, React, TypeScript, Tailwind v4 and the `@` alias, with `npm run build` working.
 - `src/index.css` imports `tokens.css`, maps the tokens into Tailwind (`@theme inline`) and keys the
-  `dark` variant to `.dark-theme`. `tokens.css` itself is not stored here: the script copies it from
-  the skill, so it is always the current source of truth.
+  `dark` variant to `.dark-theme`. `src/tokens.css` is a committed copy so the scaffold builds on its own (for example on
+  Vercel). The script overwrites it from the skill on every run, so the skill stays the source of truth.
 - Roboto Flex is installed and set as the sans font.
 - shadcn components already added (radix-nova): alert, alert-dialog, avatar, badge, button, card,
   checkbox, dialog, dropdown-menu, empty, field, input, label, scroll-area, select, separator, sheet,
