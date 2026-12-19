@@ -101,6 +101,15 @@
         "8": [
           "references/ingenium/shadcn/design-system.md",
           "references/ingenium/shadcn/design-system-page.md"
+        ],
+        "9": [
+          "references/ingenium/shadcn/design-system.md",
+          "references/ingenium/shadcn/rules/ui-sdk.md"
+        ],
+        "10": [
+          "references/ingenium/shadcn/rules/ui-sdk.md",
+          "references/ingenium/shadcn/rules/base-vs-radix.md",
+          "references/ingenium/shadcn/rules/composition.md"
         ]
       }
     }
