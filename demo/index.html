@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ingenium UX design skill: live demo</title>
+<meta name="description" content="Live examples from the Ingenium UX design skill: page layout, sidebar and design tokens.">
+<style>
+:root { color-scheme: light dark; --bg:#fff; --fg:#0a0a0a; --muted:#52525b; --card:#fafafa; --border:#d4d4d8; --focus:#1d4ed8; --accent:#56BC2F; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0a0a0a; --fg:#fafafa; --muted:#a1a1aa; --card:#171717; --border:#3f3f46; --focus:#93c5fd; } }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.skip { position:absolute; left:-999px; top:8px; background:var(--fg); color:var(--bg); padding:8px 12px; border-radius:6px; }
+.skip:focus { left:8px; z-index:10; }
+header, main { max-width:880px; margin:0 auto; padding:0 24px; }
+header { padding-top:40px; display:flex; align-items:center; gap:12px; }
+header svg { width:36px; height:auto; color:var(--fg); }
+header span { font-weight:700; letter-spacing:.02em; }
+h1 { font-size:2rem; line-height:1.2; margin:32px 0 8px; letter-spacing:-.02em; }
+.lead { color:var(--muted); max-width:60ch; margin:0 0 32px; }
+ul { list-style:none; margin:0 0 48px; padding:0; display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); }
+li a { display:block; height:100%; padding:20px; background:var(--card); border:1px solid var(--border); border-radius:12px; color:inherit; text-decoration:none; }
+li a:hover { border-color:var(--accent); }
+a:focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
+h2 { font-size:1.125rem; margin:0 0 6px; }
+li p { margin:0; color:var(--muted); font-size:.9375rem; }
+footer { max-width:880px; margin:0 auto; padding:0 24px 40px; color:var(--muted); font-size:.875rem; }
+footer a { color:inherit; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <svg viewBox="0 0 120 97" fill="none" aria-hidden="true" focusable="false"><circle cx="60" cy="34" r="28" stroke="currentColor" stroke-width="12"/><polygon fill="#A0EF6E" points="0,92 44,92 44,76 0,76"/><polygon fill="#A0EF6E" points="50,92 70,92 70,76 50,76"/><polygon fill="#56BC2F" points="76,92 120,92 120,76 76,76"/></svg>
+  <span>INGENIUM</span>
+</header>
+<main id="main">
+  <h1>UX design skill: live demo</h1>
+  <p class="lead">Working examples built from the skill's rules and design tokens. Each opens in the same tab and supports light and dark themes where the page offers a toggle.</p>
+  <ul>
+    <li><a href="page-layout.html"><h2>Page layout</h2><p>Navbar, sidebar, page header and a list body in one shell.</p></a></li>
+    <li><a href="sidebar.html"><h2>Sidebar</h2><p>Expanded and collapsed navigation, items, groups and the logo mark.</p></a></li>
+    <li><a href="token-preview.html"><h2>Design tokens</h2><p>Colour, buttons, forms, badges and alerts rendered from the token file.</p></a></li>
+  </ul>
+</main>
+<footer>Source: <a href="https://github.com/JaiDoubleU/claude-UX-design-skill">github.com/JaiDoubleU/claude-UX-design-skill</a></footer>
+</body>
+</html>
