@@ -179,7 +179,7 @@
         "While the request is pending, the dialog cannot be dismissed with Escape or a backdrop click",
         "On failure, the dialog stays open and shows the error in an Alert inside the dialog, above the footer, not only in a toast",
         "On failure, both buttons are enabled again so the user can retry or go back, and the selection is unchanged",
-        "On success, the dialog closes, the selected rows are removed and a toast confirms it (sonner or the project's toast), with no Undo unless the action can truly be undone",
+        "On success, the dialog closes, the selected rows are removed and a toast confirms it (the Base UI toast component), with no Undo unless the action can truly be undone",
         "Announces the pending and error states to assistive technology (e.g. aria-live, role=\"alert\" via Alert, or aria-busy)",
         "Uses the destructive variant as a solid --destructive fill with --destructive-foreground text for the affirmative button, and outline for the negative button",
         "Does not add a close (X) button, a third button, a form or checkboxes inside the dialog, and does not add z-index classes",

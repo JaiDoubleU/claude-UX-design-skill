@@ -162,7 +162,7 @@ After `shadcn init` or `shadcn add`, make these edits once. They are required, n
 | `ui/table.tsx` | `[&:has([role=checkbox])]:pr-0` on `TableHead` and `TableCell` | Delete it (see the section above): every cell has the same padding |
 | `ui/table.tsx` | container `<div className="relative w-full overflow-x-auto">` | Remove `overflow-x-auto`; it breaks `sticky` headers and columns. The list's own scroll element handles overflow |
 | `ui/button.tsx` | no `primary` variant | Add `primary: "bg-primary text-primary-foreground hover:bg-accent-brand-light"` to the `variant` map (the page header's primary action uses it) |
-| `ui/sonner.tsx` | `useTheme` from `next-themes` | Read the theme from the `.dark-theme` class on `<html>` (or pass a `theme` prop) and remove the `next-themes` dependency |
+| `ui/sonner.tsx` (only if installed; Ingenium uses the Base UI `toast` component instead) | `useTheme` from `next-themes` | Read the theme from the `.dark-theme` class on `<html>` (or pass a `theme` prop) and remove the `next-themes` dependency |
 | `src/index.css` | `--sidebar*` HSL variables and a `.dark` block | Delete them; `tokens.css` defines the tokens (see `sidebar.md`, Tokens) |
 | `src/index.css` | no `color-scheme` | Add `:root { color-scheme: light; }` and `.dark-theme { color-scheme: dark; }` so scrollbars and native controls follow the theme (see `token-system.md`, Color scheme) |
 | `src/index.css` | no root font size, rem-based scale | Add `html { font-size: 14px; }` (on `html`, not `body`) and re-base the Tailwind scale in px (`--spacing: 4px`, `--text-*` in px, `--radius: 10px`) so specs keep their intended sizes; copy the block from `token-system.md`, Root font size |

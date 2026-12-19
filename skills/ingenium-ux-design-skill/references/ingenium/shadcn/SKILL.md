@@ -5,7 +5,7 @@ user-invocable: false
 allowed-tools: Bash(npx shadcn@latest *), Bash(pnpm dlx shadcn@latest *), Bash(bunx --bun shadcn@latest *)
 ---
 
-<!-- Synced from shadcn-ui/ui skills/shadcn at b37b8de (2026-12-18, 3-way merge from 4233ed1). Ingenium edits live in SKILL.md, rules/forms.md, rules/icons.md and rules/styling.md; re-check them after the next sync. -->
+<!-- Synced from shadcn-ui/ui skills/shadcn at b37b8de (2026-12-18, 3-way merge from 4233ed1). Ingenium edits live in SKILL.md, customization.md (AlertDialog example uses `render`), rules/forms.md, rules/icons.md and rules/styling.md; re-check them after the next sync. -->
 
 # shadcn/ui
 

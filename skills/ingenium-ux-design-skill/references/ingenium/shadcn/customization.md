@@ -175,9 +175,10 @@ Compose shadcn/ui primitives into higher-level components:
 
 ```tsx
 export function ConfirmDialog({ title, description, onConfirm, children }) {
+  const [open, setOpen] = React.useState(false)
   return (
-    <AlertDialog>
-      <AlertDialogTrigger asChild>{children}</AlertDialogTrigger>
+    <AlertDialog open={open} onOpenChange={setOpen}>
+      <AlertDialogTrigger render={children} />
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>{title}</AlertDialogTitle>
@@ -185,7 +186,14 @@ export function ConfirmDialog({ title, description, onConfirm, children }) {
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction onClick={onConfirm}>Confirm</AlertDialogAction>
+          <AlertDialogAction
+            onClick={() => {
+              onConfirm()
+              setOpen(false) // on Base UI the action does not close the dialog
+            }}
+          >
+            Confirm
+          </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
