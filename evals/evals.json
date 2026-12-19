@@ -145,6 +145,27 @@
         "Sets font-size: 14px on the html element (not body or a wrapper) and re-bases Tailwind's scale in px in the global CSS (--spacing: 4px, px --text-* sizes, --radius: 10px), so e.g. h-9 renders at 36px and text-sm at 14px; fixed shell measurements (42px navbar, 264px / 48px sidebar) are in px, not rem",
         "Sets color-scheme with the theme in the global CSS (color-scheme: light on :root and color-scheme: dark on .dark-theme, on the html element, not body), so scrollbars are not white in dark mode"
       ]
+    },
+    {
+      "id": 9,
+      "prompt": "I have a table of records with checkboxes and a \"Delete Selected Items\" button above it. Add a confirmation step in React so users don't delete things by accident.",
+      "expected_output": "An Ingenium alert dialog (shadcn AlertDialog) opened by the Delete Selected Items button, with an \"Are you sure?\" large header, a short body ending in a confirming question, and negative-left / affirmative-right footer buttons that reuse the word \"delete\".",
+      "assertions": [
+        "Uses the shadcn AlertDialog (AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction), not a plain Dialog or window.confirm",
+        "The trigger is the existing \"Delete Selected Items\" button",
+        "The header (AlertDialogTitle) is a short question such as \"Are you sure?\", set in large text",
+        "The body (AlertDialogDescription) briefly explains the situation and ends with a short confirming question such as \"Are you sure you want to delete the selected items?\"",
+        "The body and the affirmative button reuse the word \"delete\" from the trigger, not a synonym such as \"remove\" or \"confirm\"",
+        "The footer has exactly two buttons: the negative action (e.g. \"No, Take Me Back\") on the left and the affirmative action (e.g. \"Yes, Delete\") on the right",
+        "The affirmative button is not labelled \"OK\", \"Yes\" or \"Confirm\" alone and the negative button is not labelled \"Cancel\" alone",
+        "The affirmative button uses the destructive variant, applied with buttonVariants or the component's variant, and its text uses --destructive-foreground rather than a raw color or hex",
+        "The negative button uses the outline variant so it is visually quieter than the affirmative button",
+        "Does not add a close (X) button, a third button, a form or checkboxes inside the dialog",
+        "Does not add z-index classes to the dialog and does not allow backdrop clicks to dismiss it",
+        "Keeps AlertDialogTitle and AlertDialogDescription present (not hidden with sr-only) and leaves initial focus on the negative button",
+        "Keeps the dialog open with both buttons disabled while the delete is pending, rather than closing immediately",
+        "Reads the Ingenium alert-dialog reference (references/ingenium/alert-dialog.md) and follows it"
+      ]
     }
   ]
 }

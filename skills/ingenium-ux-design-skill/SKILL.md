@@ -9,7 +9,7 @@ description: >
   IA, information architecture, accessibility checks, UX critique, design systems, building or
   laying out an Ingenium page (page header, page layout, app shell), the sidebar or left
   navigation, the top navbar or top navigation, the Ingenium wordmark or logo, the light/dark
-  theme toggle, Lucide icons or choosing an icon, shadcn/ui components, the trace component, UI
+  theme toggle, Lucide icons or choosing an icon, shadcn/ui components, the trace component, alert dialogs or delete confirmations, UI
   construction or interface building, or any request to evaluate, document, or structure UI/UX
   work, even if they don't use the word "UX" explicitly.
 ---
@@ -41,6 +41,7 @@ Load the relevant reference file(s) based on the task:
 | Sidebar only / primary navigation — Ingenium | `references/ingenium/sidebar.md` |
 | Top navbar only (wordmark, theme toggle, avatar) — Ingenium | `references/ingenium/navbar.md` |
 | List of records as a table or cards (toolbar with search, filters, columns/sort, view toggle; pagination) — Ingenium | `references/ingenium/list-layout.md` |
+| Confirmation modal for sensitive or destructive actions (alert dialog, "Are you sure?", delete confirmation) — Ingenium | `references/ingenium/alert-dialog.md` |
 | Choosing or validating an icon — Ingenium | `references/ingenium/lucide-icons.md` (search it for a name; do not read it whole) |
 | Trace component (tool calls, reasoning, sources, plans) — Ingenium | `references/ingenium/components/trace.md` and `references/ingenium/components/trace.tsx` |
 | Show the user a visual preview of the tokens (not needed to build) | `references/token-preview.html` |
