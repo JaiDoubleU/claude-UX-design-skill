@@ -55,6 +55,11 @@
           "references/ingenium/alert-dialog.md",
           "references/ingenium/shadcn/rules/composition.md",
           "references/ingenium/token-reference.md"
+        ],
+        "10": [
+          "references/ingenium/alert-dialog.md",
+          "references/ingenium/shadcn/rules/composition.md",
+          "references/ingenium/token-reference.md"
         ]
       }
     },

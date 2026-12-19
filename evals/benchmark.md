@@ -23,6 +23,66 @@ Overall: N/4 passed
 >
 > **Eval ids changed on 2026-10-19.** PR #21 trimmed `evals.json` from 7 evals to 4 (ids 1-4). Entries labelled "previous eval set" use the old ids and are not comparable with the current ids: the old token-leakage (2), password-reset flow (3), Figma file health (5), Wells header (6) and first asset-detail header (7) evals no longer exist, and current ids 2 and 3 are page-header evals.
 
+### 2026-12-19 — alert-dialog.md: confirmation eval (id 9), run 1
+```
+Date: 2026-12-19
+Model: subagent inheriting the session model (claude-sonnet-5-5)
+Eval ID run: [9]
+Method: blind subagent on a fresh evals/scaffold; page built, then rendered in headless Chromium (playwright) and measured: focus, computed button colors, title size, backdrop click, Escape.
+Results:
+  - Run 1: 11/14 pass, 1 partial, 2 fail or n/a.
+    - Fail: body put the confirming question first and an explanation after it ("...selected items? This will delete 1 item and cannot be undone."). The doc said the body should end in the question; wording tightened.
+    - Partial: affirmative used stock shadcn destructive, a soft tint (10% red fill, red text), not the solid --destructive fill with --destructive-foreground that the doc described. The doc now tells the agent to change the button.tsx variant.
+    - N/A: no pending state, because the delete was a synchronous in-memory filter. Assertion reworded to apply only to async deletes.
+    - Pass: AlertDialog parts, trigger, "Are you sure?" at 24px, shared verb "delete", negative left (x=348) and affirmative right (x=491), no bare OK/Cancel, outline negative, no X/extra buttons/z-index, backdrop click does not dismiss, Escape cancels, focus starts on "No, Take Me Back", title and description present, doc read.
+Overall: 11/14 (not re-run after the doc fix)
+```
+
+### 2026-12-19 — alert-dialog.md: confirmation eval (id 9), run 2
+```
+Date: 2026-12-19
+Model: subagent inheriting the session model (claude-sonnet-5-5)
+Eval ID run: [9] (after the run 1 doc fixes and assertion rewording)
+Method: same as run 1.
+Results:
+  - Run 2: 12/14 pass, 1 fail, 1 n/a.
+    - Fixed since run 1: the agent changed the button.tsx destructive variant to a solid fill. Measured: affirmative oklch(0.577 0.245 27.325) with white text, negative on the left (x=335) and affirmative on the right (x=478).
+    - Fail: body still put the question first ("Are you sure you want to delete the selected items? This will delete 1 item and cannot be undone."). The agent said it deviated on purpose. The doc's example had no explanation sentence, so the agent had to invent where to put one. The doc now shows the explanation-then-question pattern and a Do/Don't row.
+    - N/A: pending state, because the delete was a synchronous in-memory filter.
+    - Pass: everything else, as in run 1 (title 24px, focus on the negative button, backdrop click does not dismiss, Escape cancels).
+Overall: 12/14 (not re-run after the body-order doc fix)
+```
+
+### 2026-12-19 — alert-dialog.md: confirmation eval (id 9), run 3
+```
+Date: 2026-12-19
+Model: subagent inheriting the session model (claude-sonnet-5-5)
+Eval ID run: [9] (after the body text became "This will delete N items and cannot be undone. Are you sure you want to delete?")
+Method: same as run 1, plus a click-through: select 1 row, then 2, open the dialog, confirm, count table rows.
+Results:
+  - Run 3: 13/13 applicable assertions pass, 1 n/a (pending state: the delete is a synchronous in-memory filter).
+    - Body measured as "This will delete 1 item and cannot be undone. Are you sure you want to delete?" and, with two rows selected, "This will delete 2 items ..." (count and singular correct, question last).
+    - Affirmative oklch(0.577 0.245 27.325) with white text on the right (x=534), negative on the left (x=391), exactly two buttons, title 24px, focus on "No, Take Me Back", backdrop click does not dismiss, Escape cancels, confirming removed the rows (4 to 2).
+    - The agent read only SKILL.md and alert-dialog.md, and made both one-time component edits (title size, solid destructive variant) unprompted.
+Overall: 13/13 applicable (1 n/a)
+```
+
+### 2026-12-19 — alert-dialog.md: async confirmation eval (id 10), run 1
+```
+Date: 2026-12-19
+Model: subagent inheriting the session model (claude-sonnet-5-5)
+Eval ID run: [10]
+Method: blind subagent on a fresh evals/scaffold; page served with vite preview and driven in headless Chromium (playwright) twice, with Math.random stubbed to force a failure and then a success. Measured: body text, focus, colors and positions, pending state (disabled buttons, aria-busy, spinner, Esc and backdrop ignored), error alert, selection, rows removed, toast.
+Results:
+  - Run 1: 13/13 pass.
+    - Pending: dialog stayed open, both buttons disabled, aria-busy="true", spinner and "Deleting…" in the affirmative button, Esc and backdrop click ignored.
+    - Failure: dialog stayed open with a role="alert" Alert above the footer ("Couldn't delete the items ... Nothing was deleted and your selection is unchanged"), both buttons enabled again, 2 rows still selected, 6 rows unchanged.
+    - Success: dialog closed, rows 6 to 4, toast "Deleted 2 items.", no Undo.
+    - Text and layout as in eval 9: body "This will delete 2 items and cannot be undone. Are you sure you want to delete?", title 24px, solid destructive (oklch(0.577 0.245 27.325), white text) on the right, outline negative on the left, exactly two buttons, focus on "No, Take Me Back".
+    - Note: the agent built the full Ingenium page shell (navbar, sidebar, page header) around the table, which the prompt did not ask for. It read 11 skill files, so the routing in SKILL.md pulled in page-layout docs for a table task.
+Overall: 13/13
+```
+
 ### 2026-10-23 — list-layout.md: Spaces list page eval (id 8), runs 1-8
 ```
 Date: 2026-10-23

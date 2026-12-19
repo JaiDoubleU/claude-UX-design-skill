@@ -45,7 +45,8 @@ break that reflex. Each rule has a job; do not drop one to save space.
 ┌───────────────────────────────────────────────────────┐
 │ Are you sure?                          (header, large)│
 │                                                       │
-│ Are you sure you want to delete the selected items?   │
+│ This will delete 3 items and cannot be undone.        │
+│ Are you sure you want to delete?                      │
 │                                                       │
 │                  [ No, Take Me Back ]  [ Yes, Delete ]│
 └───────────────────────────────────────────────────────┘
@@ -78,10 +79,11 @@ break that reflex. Each rule has a job; do not drop one to save space.
 
 1. **Explain the situation** in one or two short sentences: what will happen and, for destructive
    actions, that it cannot be undone.
-2. **End with a short question** phrased so that the right-most button is its natural answer. "Are you
-   sure you want to delete the selected items?" is answered by "Yes, Delete".
-3. Be specific about what is affected. Name the item when there is one ("delete **Q3 Acreage Screen**?")
-   and give the count when there are several ("delete **3 items**?").
+2. **The question comes last.** The body ends with a short question phrased so that the right-most button is
+   its natural answer. Do not put the question first and trail off with an explanation after it.
+   "Are you sure you want to delete?" is answered by "Yes, Delete".
+3. **State the count** of what is affected: "This will delete **N items** and cannot be undone." N is the
+   number of selected items. Use the singular for one ("This will delete 1 item and cannot be undone.").
 
 ### Footer
 
@@ -109,12 +111,14 @@ action is destructive. The user should feel they are safely returning, not aband
 |---------|------|
 | Launching button | Delete Selected Items |
 | Header | Are you sure? |
-| Body | Are you sure you want to delete the selected items? |
+| Body | This will delete N items and cannot be undone. Are you sure you want to delete? |
 | Negative button (left) | No, Take Me Back |
 | Affirmative button (right) | Yes, Delete |
 
-For a bulk action, the body and button state the count so the text still matches "Selected Items":
-body "Are you sure you want to delete these 3 items?", affirmative "Yes, Delete 3 Items".
+Where **N** is the number of selected items ("This will delete 3 items and cannot be undone." for three,
+"This will delete 1 item and cannot be undone." for one). The explanation always comes first and the
+question is always the last sentence. Never write "Are you sure...? This cannot be undone.": the question
+must be the last thing the user reads before the buttons.
 
 ---
 
@@ -131,15 +135,13 @@ body "Are you sure you want to delete these 3 items?", affirmative "Yes, Delete 
     <AlertDialogHeader>
       <AlertDialogTitle>Are you sure?</AlertDialogTitle>
       <AlertDialogDescription>
-        Are you sure you want to delete the selected items?
+        This will delete {count} {count === 1 ? "item" : "items"} and cannot be
+        undone. Are you sure you want to delete?
       </AlertDialogDescription>
     </AlertDialogHeader>
     <AlertDialogFooter>
       <AlertDialogCancel>No, Take Me Back</AlertDialogCancel>
-      <AlertDialogAction
-        className={buttonVariants({ variant: "destructive" })}
-        onClick={onDelete}
-      >
+      <AlertDialogAction variant="destructive" onClick={onDelete}>
         Yes, Delete
       </AlertDialogAction>
     </AlertDialogFooter>
@@ -148,8 +150,12 @@ body "Are you sure you want to delete these 3 items?", affirmative "Yes, Delete 
 ```
 
 - Install with `npx shadcn@latest add alert-dialog`, then apply the title size above to the generated file.
-- `AlertDialogAction` renders a plain styled button. Apply the destructive look with `buttonVariants`
-  as shown rather than restyling with utility classes.
+- The generated `AlertDialogAction` and `AlertDialogCancel` accept `variant`. If yours does not, apply the
+  look with `className={buttonVariants({ variant: "destructive" })}`. Never restyle with utility classes.
+- **Stock shadcn `destructive` is a soft tint** (`bg-destructive/10 text-destructive`), which reads
+  weaker than the outline button beside it. Change the `destructive` variant in
+  `@/components/ui/button.tsx` once to a solid fill, as you do for `primary` (see `page-header.md`):
+  `bg-destructive text-destructive-foreground hover:bg-destructive/90`. Do not restyle it per use.
 - `asChild` is the Radix API. On a Base UI project use `render` instead (see
   [`shadcn/rules/base-vs-radix.md`](shadcn/rules/base-vs-radix.md)).
 - Icons inside buttons take no size classes (see `lucide-icons.md`).
@@ -205,6 +211,19 @@ The shadcn `AlertDialog` is built on the ARIA `alertdialog` pattern. Keep what i
 | Error | Keep the dialog open, leave the buttons usable and show the error in an `Alert` above the footer. Do not close and then show a toast |
 | Success | Close the dialog and confirm with a toast. Offer Undo only if the action truly can be undone |
 
+### Async actions
+
+`AlertDialogAction` closes the dialog as soon as it is clicked. When the action is asynchronous:
+
+- Control the dialog with `open` / `onOpenChange` state, and call `event.preventDefault()` in the
+  action's `onClick` so the dialog stays open until the request finishes. Then close it yourself on success.
+- While pending, ignore Escape and backdrop dismissal (return early from `onOpenChange` when `pending`),
+  and disable both buttons.
+- Show the spinner with composition (`Spinner` with `data-icon="inline-start"`), never an `isPending` prop.
+- Put the error in an `Alert` (`role="alert"`) above the footer so it is announced. Re-enable both buttons
+  so the user can retry or go back. Leave the selection unchanged.
+- Add `aria-busy` to the dialog content while pending.
+
 ---
 
 ## Do and Don't
@@ -214,7 +233,8 @@ The shadcn `AlertDialog` is built on the ARIA `alertdialog` pattern. Keep what i
 | Ask a short question in a large header | Put the explanation in the header |
 | Reuse the launching word in the body and on the button | Switch to a synonym ("Remove" in the dialog for "Delete" on the trigger) |
 | Put the negative action left and the affirmative right | Swap the order, or add a third button |
-| Name the item or the count that will be affected | Say "this item" when a bulk selection is open |
+| Put the explanation first and the question last | Put the question first and trail off with an explanation |
+| State the count of selected items ("This will delete 3 items...") | Say "this item" or leave the count out when a bulk selection is open |
 | Label buttons with the outcome ("Yes, Delete") | Use "OK", "Yes" or "Confirm" |
 | Reserve the dialog for sensitive or irreversible actions | Confirm routine actions |
 | Offer Undo for reversible actions instead | Add a dialog to every delete |
