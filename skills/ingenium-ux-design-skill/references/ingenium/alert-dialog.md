@@ -126,10 +126,8 @@ must be the last thing the user reads before the buttons.
 
 ```tsx
 <AlertDialog>
-  <AlertDialogTrigger asChild>
-    <Button variant="outline">
-      <Trash2 /> Delete Selected Items
-    </Button>
+  <AlertDialogTrigger render={<Button variant="outline" />}>
+    <Trash2 /> Delete Selected Items
   </AlertDialogTrigger>
   <AlertDialogContent>
     <AlertDialogHeader>
@@ -150,14 +148,16 @@ must be the last thing the user reads before the buttons.
 ```
 
 - Install with `npx shadcn@latest add alert-dialog`, then apply the title size above to the generated file.
-- The generated `AlertDialogAction` and `AlertDialogCancel` accept `variant`. If yours does not, apply the
-  look with `className={buttonVariants({ variant: "destructive" })}`. Never restyle with utility classes.
+- Ingenium's real app uses the **Base UI** build of shadcn. `AlertDialogAction` is a plain `Button`, so it
+  takes `variant` and `onClick` directly, and **it does not close the dialog**. `AlertDialogCancel` is the
+  close control. Close the dialog yourself after the action runs (see Async actions). Never restyle with
+  utility classes.
 - **Stock shadcn `destructive` is a soft tint** (`bg-destructive/10 text-destructive`), which reads
   weaker than the outline button beside it. Change the `destructive` variant in
   `@/components/ui/button.tsx` once to a solid fill, as you do for `primary` (see `page-header.md`):
   `bg-destructive text-destructive-foreground hover:bg-destructive/90`. Do not restyle it per use.
-- `asChild` is the Radix API. On a Base UI project use `render` instead (see
-  [`shadcn/rules/base-vs-radix.md`](shadcn/rules/base-vs-radix.md)).
+- Custom triggers use the Base UI `render` prop, not `asChild`. If you find a Radix project, see
+  [`shadcn/rules/base-vs-radix.md`](shadcn/rules/base-vs-radix.md) for the `asChild` form.
 - Icons inside buttons take no size classes (see `lucide-icons.md`).
 - Do not use `AlertDialogAction` for anything that must stay open while it works. See Loading below.
 
@@ -190,7 +190,9 @@ The shadcn `AlertDialog` is built on the ARIA `alertdialog` pattern. Keep what i
 - **The title alone is vague.** "Are you sure?" says nothing without context, so the description must
   carry the specifics and must always be present. Do not hide it with `sr-only`.
 - **Focus starts on the negative button** (`AlertDialogCancel`). This is the safe default: pressing
-  Enter straight away cancels. Do not move initial focus to the destructive action.
+  Enter straight away cancels. Do not move initial focus to the destructive action. Base UI focuses the
+  first focusable element, and Cancel comes first in the footer. If you put anything focusable above it,
+  point the popup's `initialFocus` at the Cancel button.
 - **Focus is trapped** inside the dialog and returns to the trigger when it closes. If the trigger is
   removed by the action (the deleted row), move focus to a sensible neighbour such as the list heading.
 - **Escape cancels.** It is the same as the negative button.
@@ -213,10 +215,11 @@ The shadcn `AlertDialog` is built on the ARIA `alertdialog` pattern. Keep what i
 
 ### Async actions
 
-`AlertDialogAction` closes the dialog as soon as it is clicked. When the action is asynchronous:
+`AlertDialogAction` does not close the dialog on Base UI, so every action is "manual close", which suits
+async work. Always control the dialog with `open` / `onOpenChange` state:
 
-- Control the dialog with `open` / `onOpenChange` state, and call `event.preventDefault()` in the
-  action's `onClick` so the dialog stays open until the request finishes. Then close it yourself on success.
+- Run the action in `onClick`, then call `setOpen(false)` on success. Do nothing on failure, so the dialog
+  stays open for a retry.
 - While pending, ignore Escape and backdrop dismissal (return early from `onOpenChange` when `pending`),
   and disable both buttons.
 - Show the spinner with composition (`Spinner` with `data-icon="inline-start"`), never an `isPending` prop.

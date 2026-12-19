@@ -265,10 +265,10 @@ the first column already does.
 ```tsx
 <TableCell className="w-24">
   <DropdownMenu>
-    <DropdownMenuTrigger asChild>
-      <Button variant="ghost" size="icon" aria-label={`Actions for ${row.name}`}>
-        <EllipsisVertical />
-      </Button>
+    <DropdownMenuTrigger
+      render={<Button variant="ghost" size="icon" aria-label={`Actions for ${row.name}`} />}
+    >
+      <EllipsisVertical />
     </DropdownMenuTrigger>
     <DropdownMenuContent align="end">
       <DropdownMenuItem><Pencil /> Edit</DropdownMenuItem>

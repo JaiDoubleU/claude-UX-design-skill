@@ -57,6 +57,7 @@ All token work uses the **Ingenium** system:
 - CSS variables without prefix: `--background`, `--primary`, `--muted-foreground`
 - Dark mode via `.dark-theme` class on `<html>`
 - Component imports from `@/components/ui/*` or `ing-one.ui`
+- Components are the **Base UI** build of shadcn/ui (`base`, not `radix`): custom triggers use the `render` prop (never `asChild`), toasts use the `toast` component (not `sonner`), and `AlertDialogAction` does not close its dialog. See `references/ingenium/shadcn/rules/base-vs-radix.md`
 - Tailwind v4 with `colors: { primary: "hsl(var(--primary))" }` pattern
 - Values expressed in OKLCH format
 - `:root { color-scheme: light }` and `.dark-theme { color-scheme: dark }` on every page so dark-mode scrollbars are not white (see `references/ingenium/token-system.md`, Color scheme)
